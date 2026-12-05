@@ -1,8 +1,3 @@
---[[
-    YBI HUB
-    MM2 feature core + AMOLED shell. Full candy functions, original GUI removed.
-]]
-
 -- ===== USER SETTINGS (edit here or in the menu: Settings > Icons) =====
 local CUSTOM_ICON_IDS = {}      -- custom icons by name, e.g. {rocket = 123456789, settings = 987654321}
 local USER_FILE = "YBI_HUB_settings.json"
