@@ -1052,6 +1052,7 @@ CanvasSize = UDim2.new(0, 0, 0, 0),
 AutomaticCanvasSize = Enum.AutomaticSize.Y,
 ZIndex = 7,
 }, Sidebar)
+task.spawn(function()
 -- Q-cold: profile card pinned at bottom of sidebar
 local QC_Profile = Create("Frame", {
 Name = "QC_Profile",
@@ -13656,14 +13657,14 @@ if dir.Magnitude < 0.01 then dir = Vector3.new(1, 0, 0) end
 jr.AssemblyLinearVelocity = dir.Unit * (tonumber(MM2X.JerkPower) or 1200)
 end
 end
-
-
+end))
 -- Q-cold: мешок монет заполнен -> по роли
-qcBagAcc = 0
-qcBagFullPrev = nil
-qcBagArmedAt = 0
+do
+local qcBagAcc = 0
+local qcBagFullPrev = nil
+local qcBagArmedAt = 0
 Track(RunService.Heartbeat:Connect(function(dt)
-qcBagAcc += dt
+qcBagAcc = qcBagAcc + dt
 if qcBagAcc < 1 then return end
 qcBagAcc = 0
 if not MM2X.BagFullKill then
@@ -13671,6 +13672,7 @@ qcBagFullPrev = nil
 return
 end
 local full, any = false, false
+pcall(function()
 for _, map in ipairs(workspace:GetChildren()) do
 local container = map:FindFirstChild("CoinContainer")
 if container then
@@ -13678,12 +13680,13 @@ any = true
 local coins = 0
 for _, part in ipairs(container:GetChildren()) do
 if part:IsA("BasePart") and part:FindFirstChild("TouchInterest") and not part:GetAttribute("Collected") then
-coins += 1
+coins = coins + 1
 end
 end
 if coins == 0 then full = true end
 end
 end
+end)
 if not any then return end
 if not full or qcBagFullPrev == true then
 qcBagFullPrev = full
@@ -13742,6 +13745,7 @@ end
 end
 end
 end))
+end
 local function MM2X_Shutdown()
 MM2X.Jerk = false
 MM2X.BagFullKill = false
@@ -14308,4 +14312,6 @@ local feats = 0
 for _ in pairs(Feat) do feats = feats + 1 end
 	LOAD.Set("меню готово", 1, "· вкладок: " .. tabs .. "   функций: " .. feats)
 	LOAD.Finish("готово")
+end)
+
 end)
